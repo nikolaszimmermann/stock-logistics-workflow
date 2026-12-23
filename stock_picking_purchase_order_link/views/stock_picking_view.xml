@@ -11,7 +11,7 @@
                     name="action_view_purchase_order"
                     class="oe_stat_button"
                     type="object"
-                    icon="fa-shopping-cart"
+                    icon="shopping_cart"
                     string="Purchase Order"
                     invisible="not purchase_id"
                     groups="stock.group_stock_user"
