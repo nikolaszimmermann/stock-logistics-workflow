@@ -1,5 +1,7 @@
 # Copyright 2019 ForgeFlow S.L.
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+from lxml import etree
+
 from odoo import Command, fields
 from odoo.tests.common import TransactionCase
 
@@ -51,3 +53,9 @@ class TestStockPickingPurchaseOrderLink(TransactionCase):
     def test_picking_to_purchase_order(self):
         result = self.picking.action_view_purchase_order()
         self.assertEqual(result["res_id"], self.picking.purchase_id.id)
+
+    def test_button_icon(self):
+        """The button has an icon that the web client can show."""
+        arch = etree.fromstring(self.picking.get_view(view_type="form")["arch"])
+        button = arch.xpath("//button[@name='action_view_purchase_order']")[0]
+        self.assertFalse(button.get("icon").startswith("fa-"))
